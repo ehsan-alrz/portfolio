@@ -20,23 +20,226 @@ const skills = {
       name="description"
       content="Portfolio of Ihsan Mohammad Al-Ruz — Software Engineering, Full-Stack Systems, Mobile Applications, and AI Solutions."
     />
+    <style>
+      :root {
+        --bg-deep: #07070c;
+        --bg-card: rgba(18, 18, 26, 0.7);
+        --border-subtle: rgba(139, 92, 246, 0.15);
+        --border-strong: rgba(139, 92, 246, 0.4);
+        --accent-violet: #8b5cf6;
+        --accent-cyan: #06b6d4;
+        --accent-pink: #ec4899;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+      }
+
+      body {
+        background: var(--bg-deep);
+        background-image:
+          radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.15), transparent),
+          radial-gradient(ellipse 60% 40% at 80% 100%, rgba(6, 182, 212, 0.08), transparent);
+        background-attachment: fixed;
+      }
+
+      /* تدرج نصي احترافي */
+      .gradient-text {
+        background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 50%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* تأثير زجاجي للبطاقات */
+      .glass-card {
+        background: rgba(18, 18, 26, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(139, 92, 246, 0.12);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glass-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), transparent 40%, transparent 60%, rgba(6, 182, 212, 0.3));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+      }
+
+      .glass-card:hover::before {
+        opacity: 1;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(139, 92, 246, 0.3);
+        box-shadow: 0 20px 60px -15px rgba(139, 92, 246, 0.25);
+      }
+
+      /* زر متدرج */
+      .btn-primary {
+        background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+        background-size: 200% 200%;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 20px -4px rgba(139, 92, 246, 0.5);
+      }
+
+      .btn-primary:hover {
+        background-position: 100% 0;
+        box-shadow: 0 8px 30px -4px rgba(6, 182, 212, 0.6);
+        transform: translateY(-2px);
+      }
+
+      /* زر ثانوي */
+      .btn-secondary {
+        background: rgba(18, 18, 26, 0.5);
+        border: 1px solid rgba(139, 92, 246, 0.25);
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(139, 92, 246, 0.6);
+        background: rgba(139, 92, 246, 0.08);
+        transform: translateY(-2px);
+      }
+
+      /* وسم التقنية */
+      .tech-tag {
+        background: rgba(139, 92, 246, 0.08);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        transition: all 0.25s ease;
+        font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      }
+
+      .tech-tag:hover {
+        background: rgba(139, 92, 246, 0.18);
+        border-color: rgba(139, 92, 246, 0.5);
+        color: #c4b5fd;
+        transform: translateY(-1px);
+      }
+
+      /* شريط التنقل */
+      .nav-blur {
+        background: rgba(7, 7, 12, 0.75);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+        transition: width 0.3s ease;
+        border-radius: 2px;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* شارة الحالة */
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.875rem;
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        color: #6ee7b7;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        background: #10b981;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #10b981;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+
+      /* خطوط مضيئة زخرفية */
+      .glow-line {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), rgba(6, 182, 212, 0.5), transparent);
+      }
+
+      /* أيقونة الفقرة */
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #a78bfa;
+      }
+
+      .section-label::before {
+        content: '';
+        width: 24px;
+        height: 1px;
+        background: linear-gradient(90deg, #8b5cf6, transparent);
+      }
+
+      /* شبكة خلفية للهيرو */
+      .hero-grid {
+        background-image:
+          linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+        background-size: 50px 50px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+      }
+    </style>
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <body class="min-h-screen text-slate-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+
     <!-- Navigation -->
-    <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur">
-      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" class="font-mono text-sm font-semibold tracking-tight text-emerald-400">
-          ihsan.dev
+    <header class="nav-blur sticky top-0 z-50 border-b border-violet-500/10">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#" class="group flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-cyan-500 text-sm font-bold text-white shadow-lg shadow-violet-500/30">
+            i
+          </span>
+          <span class="font-mono text-sm font-semibold tracking-tight text-white">
+            ihsan<span class="text-violet-400">.dev</span>
+          </span>
         </a>
-        <nav class="flex items-center gap-6 text-sm text-slate-300">
-          <a href="#projects" class="transition hover:text-white">Projects</a>
-          <a href="#stack" class="transition hover:text-white">Tech Stack</a>
-          <a href="#contact" class="transition hover:text-white">Contact</a>
+        <nav class="flex items-center gap-6 text-sm text-slate-400">
+          <a href="#projects" class="nav-link hover:text-white">Projects</a>
+          <a href="#stack" class="nav-link hover:text-white">Tech Stack</a>
+          <a href="#contact" class="nav-link hover:text-white">Contact</a>
           <a
             href="https://github.com/ehsan-alrz"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-500 hover:text-emerald-300"
+            class="btn-secondary rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-200"
           >
             GitHub ↗
           </a>
@@ -44,92 +247,119 @@ const skills = {
       </div>
     </header>
 
-    <main class="mx-auto max-w-5xl px-6">
+    <main class="mx-auto max-w-6xl px-6">
+
       <!-- Hero Section -->
-      <section class="py-20 md:py-28">
-        <p class="mb-3 font-mono text-xs uppercase tracking-widest text-emerald-400">
-          Software Engineering · Full-Stack Systems · Applied AI
+      <section class="relative overflow-hidden py-24 md:py-32">
+        <div class="hero-grid pointer-events-none absolute inset-0 -z-10"></div>
+
+        <div class="mb-4">
+          <span class="status-badge">
+            <span class="status-dot"></span>
+            Available for opportunities
+          </span>
+        </div>
+
+        <p class="section-label mb-4">
+          Software Engineering · Full-Stack · Applied AI
         </p>
-        <h1 class="max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
-          Ihsan Mohammad Al-Ruz
+
+        <h1 class="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl">
+          Ihsan Mohammad<br />
+          <span class="gradient-text">Al-Ruz</span>
         </h1>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Information Technology Engineering graduate designing scalable backend architectures, cross-platform mobile
-          products, and practical AI-powered workflows with clean architecture and automated verification.
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          Information Technology Engineering graduate designing
+          <span class="text-slate-200">scalable backend architectures</span>,
+          <span class="text-slate-200">cross-platform mobile products</span>, and
+          <span class="text-slate-200">practical AI-powered workflows</span>
+          with clean architecture and automated verification.
         </p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a
-            href="#projects"
-            class="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-          >
-            Explore Case Studies
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#projects" class="btn-primary rounded-xl px-6 py-3 text-sm font-semibold text-white">
+            Explore Case Studies →
           </a>
           <a
             href="https://github.com/ehsan-alrz"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-lg border border-slate-700 bg-slate-900/60 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500"
+            class="btn-secondary rounded-xl px-6 py-3 text-sm font-medium text-slate-200"
           >
             View GitHub Profile
           </a>
         </div>
       </section>
 
+      <div class="glow-line"></div>
+
       <!-- Selected Projects -->
-      <section id="projects" class="border-t border-slate-800/80 py-16">
-        <div class="mb-10">
-          <h2 class="text-2xl font-bold text-white">Selected Engineering Projects</h2>
-          <p class="mt-2 text-sm text-slate-400">
+      <section id="projects" class="py-20">
+        <div class="mb-12">
+          <p class="section-label mb-3">Portfolio</p>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">Selected Engineering Projects</h2>
+          <p class="mt-3 max-w-2xl text-sm text-slate-400">
             Architectural decisions, technical challenges, and verified implementation details.
           </p>
         </div>
 
-        <div class="space-y-8">
+        <div class="space-y-6">
           {projects.map((project) => (
-            <article class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 sm:p-8">
+            <article class="glass-card rounded-2xl p-6 sm:p-8">
               <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <span class="font-mono text-xs text-emerald-400">{project.category}</span>
-                  <h3 class="mt-1 text-xl font-bold text-white sm:text-2xl">{project.title}</h3>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 px-2.5 py-1 font-mono text-xs font-medium text-violet-300 ring-1 ring-inset ring-violet-500/20">
+                    {project.category}
+                  </span>
+                  <h3 class="mt-3 text-xl font-bold text-white sm:text-2xl">{project.title}</h3>
                 </div>
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-emerald-500 hover:text-emerald-300"
+                  class="btn-secondary rounded-lg px-4 py-2 text-xs font-medium text-slate-200"
                 >
                   Source Code ↗
                 </a>
               </div>
 
-              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">{project.summary}</p>
+              <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">{project.summary}</p>
 
-              <div class="mt-6 grid gap-6 md:grid-cols-2">
-                <div class="rounded-xl border border-slate-800/80 bg-slate-950/60 p-4">
-                  <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400">Engineering Challenge</h4>
-                  <p class="mt-2 text-sm leading-relaxed text-slate-300">{project.challenge}</p>
+              <div class="mt-6 grid gap-4 md:grid-cols-2">
+                <div class="rounded-xl border border-violet-500/10 bg-violet-500/[0.03] p-4">
+                  <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-violet-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet-400"></span>
+                    Engineering Challenge
+                  </h4>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-400">{project.challenge}</p>
                 </div>
-                <div class="rounded-xl border border-slate-800/80 bg-slate-950/60 p-4">
-                  <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400">Architecture & Execution</h4>
-                  <p class="mt-2 text-sm leading-relaxed text-slate-300">{project.architecture}</p>
+                <div class="rounded-xl border border-cyan-500/10 bg-cyan-500/[0.03] p-4">
+                  <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyan-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+                    Architecture & Execution
+                  </h4>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-400">{project.architecture}</p>
                 </div>
               </div>
 
               <div class="mt-6">
-                <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400">Verification & Highlights</h4>
-                <ul class="mt-2 space-y-1.5 text-sm text-slate-300">
+                <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500">Verification & Highlights</h4>
+                <ul class="mt-3 space-y-2 text-sm text-slate-400">
                   {project.outcomes.map((item) => (
-                    <li class="flex items-start gap-2">
-                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                    <li class="flex items-start gap-2.5">
+                      <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div class="mt-6 flex flex-wrap gap-2 border-t border-slate-800/80 pt-5">
+              <div class="mt-6 flex flex-wrap gap-2 border-t border-white/5 pt-5">
                 {project.stack.map((tech) => (
-                  <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-300">
+                  <span class="tech-tag rounded-md px-2.5 py-1 text-xs text-slate-300">
                     {tech}
                   </span>
                 ))}
@@ -139,18 +369,31 @@ const skills = {
         </div>
       </section>
 
-      <!-- Technical Stack -->
-      <section id="stack" class="border-t border-slate-800/80 py-16">
-        <h2 class="text-2xl font-bold text-white">Technical Stack</h2>
-        <p class="mt-2 text-sm text-slate-400">Core languages, frameworks, and infrastructure tools.</p>
+      <div class="glow-line"></div>
 
-        <div class="mt-8 grid gap-6 sm:grid-cols-2">
-          {Object.entries(skills).map(([group, items]) => (
-            <div class="rounded-xl border border-slate-800 bg-slate-900/40 p-5">
-              <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400">{group}</h3>
-              <div class="mt-3 flex flex-wrap gap-2">
+      <!-- Technical Stack -->
+      <section id="stack" class="py-20">
+        <p class="section-label mb-3">Capabilities</p>
+        <h2 class="text-3xl font-bold text-white sm:text-4xl">Technical Stack</h2>
+        <p class="mt-3 text-sm text-slate-400">Core languages, frameworks, and infrastructure tools.</p>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2">
+          {Object.entries(skills).map(([group, items], index) => (
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-white">
+                <span class={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold ${
+                  index === 0 ? 'bg-violet-500/15 text-violet-300' :
+                  index === 1 ? 'bg-cyan-500/15 text-cyan-300' :
+                  index === 2 ? 'bg-pink-500/15 text-pink-300' :
+                  'bg-emerald-500/15 text-emerald-300'
+                }`}>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {group}
+              </h3>
+              <div class="mt-4 flex flex-wrap gap-2">
                 {items.map((skill) => (
-                  <span class="rounded-md border border-slate-800 bg-slate-950 px-2.5 py-1 text-xs text-slate-300">
+                  <span class="tech-tag rounded-md px-2.5 py-1 text-xs text-slate-300">
                     {skill}
                   </span>
                 ))}
@@ -160,28 +403,38 @@ const skills = {
         </div>
       </section>
 
+      <div class="glow-line"></div>
+
       <!-- Contact -->
-      <section id="contact" class="border-t border-slate-800/80 py-16">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center">
-          <h2 class="text-2xl font-bold text-white">Let’s Build Reliable Software</h2>
-          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-            Open to backend, full-stack, mobile, and applied AI engineering opportunities or technical collaborations.
-          </p>
-          <div class="mt-6 flex flex-wrap justify-center gap-4">
-            <a
-              href="https://github.com/ehsan-alrz"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-            >
-              Connect on GitHub
-            </a>
+      <section id="contact" class="py-20">
+        <div class="glass-card relative overflow-hidden rounded-3xl p-10 text-center sm:p-16">
+          <!-- هالات لونية خلفية -->
+          <div class="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-violet-500/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-cyan-500/20 blur-3xl"></div>
+
+          <div class="relative">
+            <h2 class="text-3xl font-bold text-white sm:text-4xl">
+              Let's Build <span class="gradient-text">Reliable Software</span>
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
+              Open to backend, full-stack, mobile, and applied AI engineering opportunities or technical collaborations.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+              <a
+                href="https://github.com/ehsan-alrz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary rounded-xl px-6 py-3 text-sm font-semibold text-white"
+              >
+                Connect on GitHub →
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <footer class="border-t border-violet-500/10 py-8 text-center text-xs text-slate-500">
       © {new Date().getFullYear()} Ihsan Mohammad Al-Ruz · Built with Astro & Tailwind CSS
     </footer>
   </body>
