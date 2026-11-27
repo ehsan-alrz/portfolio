@@ -40,4 +40,30 @@ export const projects: Project[] = [
     ],
     repoUrl: 'https://github.com/ehsan-alrz/moalem-service-marketplace',
   },
+  {
+    slug: 'brain-tumour-detection',
+    title: 'Brain Tumour Detection — MRI AI & Full-Stack Showcase',
+    category: 'Applied AI & Computer Vision · Full-Stack Web App',
+    stack: [
+      'Python',
+      'Deep Learning',
+      'OpenCV',
+      'NumPy',
+      'Scikit-learn',
+      'Full-Stack Web',
+      'REST API',
+    ],
+    summary:
+      'End-to-end medical imaging system combining a deep learning brain tumour detection model trained on MRI scans with an interactive full-stack web application (frontend & backend) for real-time inference and presentation.',
+    challenge:
+      'Standardizing heterogeneous MRI scans across 6,000 images, preventing overfitting through targeted data augmentation and resizing, and serving model predictions cleanly inside a responsive web interface.',
+    architecture:
+      'Image preprocessing and augmentation pipeline built with OpenCV, NumPy, and Scikit-learn feeding a deep learning classifier, wrapped in a backend inference service connected to a user-facing web frontend for scan upload and result visualization.',
+    outcomes: [
+      'Achieved ~98% confidence/accuracy on the held-out test dataset across 6,000 processed MRI images.',
+      'Delivered a complete full-stack web showcase bridging offline model training with interactive browser-based inference.',
+      'Built as an applied research and engineering showcase demonstrating reproducible preprocessing and deployment.',
+    ],
+    repoUrl: 'https://github.com/ehsan-alrz/BrainTumourDetection',
+  },
 ];
